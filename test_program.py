@@ -51,3 +51,11 @@ response = requests.post(URL, json={"items": tasks, "date_field": "due", "days":
 data = response.json()
 print("Status code: " + str(response.status_code))
 print("Error message: " + data["error"])
+
+# ---------- Test 3: additional bad request ----------
+print("")
+print("TEST 3: Sending a bad request (sending int as request body)")
+response = requests.post(URL, json=123)
+data = response.json()
+print("Status code: " + str(response.status_code))
+print("Error message: " + data["error"])

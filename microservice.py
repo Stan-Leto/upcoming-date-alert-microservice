@@ -28,7 +28,7 @@ def read_date(text):
 
 def check_request(data):
     """Check the request. Returns an error message, or an empty string if everything is OK."""
-    if data is None:
+    if data is None or not isinstance(data, dict):
         return 'The request body must be JSON, like {"items": [...], "date_field": "due"}.'
     if "items" not in data or not isinstance(data["items"], list):
         return 'items is required and must be a list, like [{"title": "Essay", "due": "2026-11-20"}].'
